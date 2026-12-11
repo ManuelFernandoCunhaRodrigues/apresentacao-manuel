@@ -124,7 +124,26 @@ if (contactForm && feedback) {
       return;
     }
 
-    feedback.textContent = "Mensagem pronta para envio. Configure seu e-mail ou backend para receber contatos.";
+    const whatsappNumber = contactForm.dataset.whatsappNumber || "5598984965178";
+    const whatsappText = [
+      "Olá, Manuel! Vim pelo seu portfólio.",
+      "",
+      `*Nome:* ${name}`,
+      `*E-mail:* ${email}`,
+      "",
+      "*Mensagem:*",
+      message
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+
+    const whatsappWindow = window.open(whatsappUrl, "_blank");
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+    } else {
+      window.location.href = whatsappUrl;
+    }
+
+    feedback.textContent = "Abrindo o WhatsApp com sua mensagem pronta. É só tocar em enviar.";
     contactForm.reset();
   });
 }
