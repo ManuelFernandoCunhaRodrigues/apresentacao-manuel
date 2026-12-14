@@ -50,15 +50,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600&display=optional"
     rel="stylesheet">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GMGDXKBY2E"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-GMGDXKBY2E');
-  </script>
   <link rel="stylesheet" href="styles.css">
+  <script src="cookies.js" defer></script>
 </head>
 
 <body>
@@ -813,7 +806,9 @@
           <textarea id="message" name="message" rows="5"
             placeholder="Conte um pouco sobre seu projeto" required></textarea>
 
-          <button class="btn btn-primary" type="submit">Abrir mensagem no WhatsApp</button>
+          <p class="form-privacy" id="form-privacy">Ao abrir o WhatsApp, seu nome, e-mail e mensagem vão no link para
+            preparar o contato. <a href="/privacidade.html#contato">Saiba como esses dados são usados</a>.</p>
+          <button class="btn btn-primary" type="submit" aria-describedby="form-privacy">Abrir mensagem no WhatsApp</button>
           <p class="form-feedback" role="status" aria-live="polite" data-form-feedback></p>
         </form>
       </div>
@@ -823,9 +818,25 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; 2026 Manuel Fernando Cunha Rodrigues. Todos os direitos reservados.</p>
-      <a href="#inicio">Voltar ao topo ↑</a>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="/privacidade.html">Privacidade e cookies</a>
+        <button type="button" class="footer-link-button" aria-controls="cookie-notice" aria-expanded="false"
+          data-cookie-open hidden>Preferências de cookies</button>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </nav>
     </div>
   </footer>
+
+  <section class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-notice-title" data-cookie-panel
+    data-cookie-notice hidden>
+    <h2 id="cookie-notice-title">Cookies de medição</h2>
+    <p>Com sua permissão, o Google Analytics mede as visitas ao portfólio.
+      <a href="/privacidade.html#cookies">Saiba como a medição funciona</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-secondary" type="button" data-cookie-choice="denied">Recusar medição</button>
+      <button class="btn btn-secondary" type="button" data-cookie-choice="granted">Aceitar medição</button>
+    </div>
+  </section>
 
   <script src="script.js"></script>
 </body>

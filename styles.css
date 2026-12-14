@@ -1299,6 +1299,21 @@ textarea {
   font-size: 0.9rem;
 }
 
+.form-privacy {
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 0.88rem;
+}
+
+.form-privacy a,
+.privacy-main a,
+.privacy-header-inner > a:last-child,
+.cookie-notice a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* â”€â”€â”€ FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .site-footer {
@@ -1316,14 +1331,128 @@ textarea {
   font-size: 0.9rem;
 }
 
-.footer-inner a {
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.footer-inner a,
+.footer-link-button {
   color: var(--accent-text);
   font-weight: 800;
   transition: color 180ms ease;
 }
 
-.footer-inner a:hover {
+.footer-inner a:hover,
+.footer-link-button:hover {
   color: var(--text);
+}
+
+.footer-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.cookie-notice {
+  position: fixed;
+  z-index: 30;
+  inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+  inset-block-end: max(0.75rem, env(safe-area-inset-bottom));
+  width: min(30rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
+}
+
+.cookie-notice h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.cookie-notice p {
+  margin: 0.4rem 0 0.85rem;
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cookie-actions .btn {
+  flex: 1 1 9rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.privacy-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.privacy-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-block: 0.85rem;
+}
+
+.privacy-main {
+  max-width: 46rem;
+  padding-block: clamp(2rem, 7vw, 5rem);
+  overflow-wrap: anywhere;
+}
+
+.privacy-main h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.15;
+}
+
+.privacy-main h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.privacy-main p {
+  margin: 0 0 0.85rem;
+  color: var(--muted-strong);
+}
+
+.privacy-main .privacy-updated {
+  margin-block: 0.65rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+.privacy-main section {
+  margin-top: 2rem;
+  scroll-margin-top: 1rem;
+}
+
+.privacy-preferences {
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-soft);
+}
+
+.privacy-preferences .cookie-actions {
+  max-width: 25rem;
 }
 
 /* â”€â”€â”€ REVEAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
