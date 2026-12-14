@@ -44,8 +44,6 @@ function closeMenu() {
 }
 
 if (menu && menuToggle) {
-  setMenuState(false);
-
   menuToggle.addEventListener("click", () => {
     setMenuState(!menu.classList.contains("is-open"));
   });
@@ -76,39 +74,47 @@ if (menu && menuToggle) {
   } else {
     mobileMenuQuery.addListener(syncMenuMode);
   }
+
+  setMenuState(false);
+  header?.classList.add("has-menu-toggle");
 }
 
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-
-revealItems.forEach((item) => revealObserver.observe(item));
-
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+if (typeof IntersectionObserver === "function") {
+  if (!prefersReducedMotion.matches) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
       });
     });
-  },
-  { rootMargin: "-38% 0px -55% 0px", threshold: 0 }
-);
 
-sections.forEach((section) => sectionObserver.observe(section));
+    revealItems.forEach((item) => {
+      if (item.getBoundingClientRect().top < window.innerHeight) return;
+      revealObserver.observe(item);
+      item.classList.add("is-observed");
+    });
+  }
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    },
+    { rootMargin: "-38% 0px -55% 0px", threshold: 0 }
+  );
+
+  sections.forEach((section) => sectionObserver.observe(section));
+}
 
 if (contactForm && feedback) {
   contactForm.addEventListener("submit", (event) => {
@@ -146,6 +152,8 @@ if (contactForm && feedback) {
     feedback.textContent = "Abrindo o WhatsApp com sua mensagem pronta. É só tocar em enviar.";
     contactForm.reset();
   });
+
+  contactForm.hidden = false;
 }
 
 if (hero && heroCanvas && !prefersReducedMotion.matches) {
