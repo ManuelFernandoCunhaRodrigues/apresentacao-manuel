@@ -1348,20 +1348,15 @@ textarea {
 }
 
 @media (max-width: 980px) {
-  .site-header:not(.has-menu-toggle) {
-    position: relative;
-    background: var(--bg);
-  }
-
   .site-header:not(.has-menu-toggle) .nav {
-    flex-wrap: wrap;
-    gap: 0;
-    padding-block: 8px;
+    gap: 12px;
   }
 
   .site-header:not(.has-menu-toggle) .nav-menu {
-    flex-wrap: wrap;
-    gap: 0 14px;
+    gap: 14px;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 
   .has-menu-toggle .nav-toggle {
